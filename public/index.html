@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div><h1>ENERGYWISE <span class="ver">v3</span></h1><p>See what your electricity costs, which bills are unusual, and why</p></div>
+    <div><h1>ENERGYWISE</h1><p>See what your electricity costs, which bills are unusual, and why, and how you could be Energy Wise</p></div>
     <span id="connection" class="status">Checking server…</span>
   </header>
   <main class="container">
@@ -20,21 +20,17 @@
       <div><h2>Household billing dataset</h2><p>Try the clearly labeled demo, or import your own bills. Each browser has its own private workspace.</p></div>
       <div class="import-controls">
         <input id="csvFile" type="file" accept=".csv,text/csv">
-        <button id="importButton">Import CSV</button>
-        <button id="sampleButton">Load my project data</button>
+        <button id="importButton">Import CSV</button>     
         <button id="demoButton" class="secondary">Load demo data</button>
         <button id="refreshButton" class="secondary">Reanalyze data</button>
         <button id="clearButton" class="danger">Clear stored data</button>
-      </div>
-      <p id="message" class="message" role="status"></p>
-      <p class="hint">Public team demo: share the website link, then each teammate can load demo data or import their own CSV. Do not upload account numbers, names, or addresses.</p>
-      <p class="hint">Your CSV is saved in this browser only; it is not shared with teammates. <span id="recordCount">No dataset loaded yet.</span></p>
+      </div>     
     </section>
 
     <nav class="tabs" aria-label="ENERGYWISE sections">
-      <button class="tab-button active" data-tab="statisticsTab">1. Overview</button>
-      <button class="tab-button" data-tab="insightsTab">2. Hidden Waste (AI)</button>
-      <button class="tab-button" data-tab="appliancesTab">3. Appliances</button>
+      <button class="tab-button active" data-tab="statisticsTab">Energy Usage Overview</button>
+        <button class="tab-button" data-tab="appliancesTab">Appliances Usage Metrics</button>
+      <button class="tab-button" data-tab="insightsTab">Hidden Waste (AI)</button>    
     </nav>
 
     <section id="statisticsTab" class="tab-panel active">
@@ -52,9 +48,9 @@
       </section>
 
       <section class="panel unusual-panel" id="unusualPanel">
-        <div class="hero-head"><div><h2>Is any billing period unusual?</h2><p id="unusualVerdict" class="verdict-line">Import your bills to check.</p></div></div>
+        <div class="hero-head"><div><h2>Is any billing period unusual?</h2><p class="subtext">A city or ZIP lets ENERGYWISE compare each bill with the weather that period, so hot summers and cold winters are not blamed on you.</p></div></div>
         <div class="weather-row">
-          <label for="locationInput"><strong>Where do you live?</strong> <span class="subtext">A city or ZIP lets ENERGYWISE compare each bill with the weather that period, so hot summers and cold winters are not blamed on you.</span></label>
+          <label for="locationInput"><strong>Where do you live?</strong> <span class="subtext">Enter your location to see energy waste tailored to your local weather needs.</span></label>
           <div class="import-controls">
             <input id="locationInput" type="text" maxlength="60" placeholder="City, ST or ZIP (for example Garner, NC)" autocomplete="off">
             <button id="locationButton">Match weather</button>
@@ -88,8 +84,7 @@
           <label>Someone home on weekdays?<select data-profile="home_day"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No, away most of the day</option></select></label>
           <label>Electric vehicle?<select data-profile="ev"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
           <label>People in the home<select data-profile="people"><option value="">Not sure</option><option value="1">1</option><option value="2">2</option><option value="3-4">3–4</option><option value="5+">5 or more</option></select></label>
-        </div>
-        <p class="hint">Stays in this browser. Only these answers, not your name or address, are used to tailor the advice.</p>
+        </div>      
       </details>
       <div id="aiPanelWaste" class="ai-mount" data-scope="waste"></div>
       <h3 class="list-title">Hidden waste in your home</h3>
