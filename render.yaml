@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: energywise-team-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false   # paste your Google AI Studio key in the Render dashboard

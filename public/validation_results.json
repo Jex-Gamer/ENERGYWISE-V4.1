@@ -1,0 +1,312 @@
+{
+ "generated": "2026-12-13",
+ "seed": 20260101,
+ "households_per_scenario": 500,
+ "periods_per_household": 24,
+ "injected": "2 bills per household receive extra use of +20%, +40% or +60%; a 0% run measures false alarms on normal bills.",
+ "thresholds": {
+  "weather_and_seasonal_models": "flag when z >= 2.5 AND at least 10% above expected (leave-one-out)",
+  "whole_history_screen": "IQR fence (1.5x) or robust z >= 3"
+ },
+ "simulation": "Daily temperature (seasonal + autocorrelated noise) drives baseload + cooling + heating electricity, with 5% random behaviour variation per bill. Synthetic data only.",
+ "limitations": [
+  "Simulated households are simpler than real ones: no vacations, equipment changes or billing quirks.",
+  "Only extra use spread across a whole bill is tested, not short spikes.",
+  "Thresholds were fixed before running and were not tuned on these results.",
+  "Real validation needs households where the cause of a high bill is independently known."
+ ],
+ "gemini_alone": {
+  "skipped": "Not run. Re-run with --gemini 20 and GEMINI_API_KEY set to add this comparison."
+ },
+ "scenarios": [
+  {
+   "scenario": "Exact weather data",
+   "weather_measurement_error": 0,
+   "results": [
+    {
+     "detector": "A. Whole-history screen",
+     "by_magnitude": {
+      "0": {
+       "recall_percent": null,
+       "false_alarm_percent_of_normal_bills": 4.2,
+       "precision_percent": null,
+       "tp": 0,
+       "fn": 0,
+       "fp": 506,
+       "tn": 11494
+      },
+      "20": {
+       "recall_percent": 18.6,
+       "false_alarm_percent_of_normal_bills": 3.1,
+       "precision_percent": 35.6,
+       "tp": 186,
+       "fn": 814,
+       "fp": 336,
+       "tn": 10664
+      },
+      "40": {
+       "recall_percent": 36.5,
+       "false_alarm_percent_of_normal_bills": 2.5,
+       "precision_percent": 57,
+       "tp": 365,
+       "fn": 635,
+       "fp": 275,
+       "tn": 10725
+      },
+      "60": {
+       "recall_percent": 51.2,
+       "false_alarm_percent_of_normal_bills": 2.3,
+       "precision_percent": 66.8,
+       "tp": 512,
+       "fn": 488,
+       "fp": 255,
+       "tn": 10745
+      }
+     },
+     "overall": {
+      "recall_percent": 35.4,
+      "precision_percent": 55.1,
+      "f1_percent": 43.1
+     }
+    },
+    {
+     "detector": "B. Seasonal-only model",
+     "by_magnitude": {
+      "0": {
+       "recall_percent": null,
+       "false_alarm_percent_of_normal_bills": 0.6,
+       "precision_percent": null,
+       "tp": 0,
+       "fn": 0,
+       "fp": 75,
+       "tn": 11925
+      },
+      "20": {
+       "recall_percent": 12.9,
+       "false_alarm_percent_of_normal_bills": 0.2,
+       "precision_percent": 83.2,
+       "tp": 129,
+       "fn": 871,
+       "fp": 26,
+       "tn": 10974
+      },
+      "40": {
+       "recall_percent": 42.7,
+       "false_alarm_percent_of_normal_bills": 0.1,
+       "precision_percent": 96.8,
+       "tp": 427,
+       "fn": 573,
+       "fp": 14,
+       "tn": 10986
+      },
+      "60": {
+       "recall_percent": 62.6,
+       "false_alarm_percent_of_normal_bills": 0.1,
+       "precision_percent": 97.8,
+       "tp": 626,
+       "fn": 374,
+       "fp": 14,
+       "tn": 10986
+      }
+     },
+     "overall": {
+      "recall_percent": 39.4,
+      "precision_percent": 95.6,
+      "f1_percent": 55.8
+     }
+    },
+    {
+     "detector": "C. Weather-adjusted model",
+     "by_magnitude": {
+      "0": {
+       "recall_percent": null,
+       "false_alarm_percent_of_normal_bills": 1.1,
+       "precision_percent": null,
+       "tp": 0,
+       "fn": 0,
+       "fp": 131,
+       "tn": 11869
+      },
+      "20": {
+       "recall_percent": 64.7,
+       "false_alarm_percent_of_normal_bills": 0.4,
+       "precision_percent": 94,
+       "tp": 647,
+       "fn": 353,
+       "fp": 41,
+       "tn": 10959
+      },
+      "40": {
+       "recall_percent": 96.4,
+       "false_alarm_percent_of_normal_bills": 0.3,
+       "precision_percent": 97,
+       "tp": 964,
+       "fn": 36,
+       "fp": 30,
+       "tn": 10970
+      },
+      "60": {
+       "recall_percent": 99.7,
+       "false_alarm_percent_of_normal_bills": 0.2,
+       "precision_percent": 98.2,
+       "tp": 997,
+       "fn": 3,
+       "fp": 18,
+       "tn": 10982
+      }
+     },
+     "overall": {
+      "recall_percent": 86.9,
+      "precision_percent": 96.7,
+      "f1_percent": 91.6
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "Imperfect weather data (about 20% error in degree days)",
+   "weather_measurement_error": 0.2,
+   "results": [
+    {
+     "detector": "A. Whole-history screen",
+     "by_magnitude": {
+      "0": {
+       "recall_percent": null,
+       "false_alarm_percent_of_normal_bills": 3.7,
+       "precision_percent": null,
+       "tp": 0,
+       "fn": 0,
+       "fp": 447,
+       "tn": 11553
+      },
+      "20": {
+       "recall_percent": 15,
+       "false_alarm_percent_of_normal_bills": 3,
+       "precision_percent": 31.4,
+       "tp": 150,
+       "fn": 850,
+       "fp": 327,
+       "tn": 10673
+      },
+      "40": {
+       "recall_percent": 30.1,
+       "false_alarm_percent_of_normal_bills": 2.3,
+       "precision_percent": 54,
+       "tp": 301,
+       "fn": 699,
+       "fp": 256,
+       "tn": 10744
+      },
+      "60": {
+       "recall_percent": 46.8,
+       "false_alarm_percent_of_normal_bills": 2,
+       "precision_percent": 67.6,
+       "tp": 468,
+       "fn": 532,
+       "fp": 224,
+       "tn": 10776
+      }
+     },
+     "overall": {
+      "recall_percent": 30.6,
+      "precision_percent": 53.2,
+      "f1_percent": 38.9
+     }
+    },
+    {
+     "detector": "B. Seasonal-only model",
+     "by_magnitude": {
+      "0": {
+       "recall_percent": null,
+       "false_alarm_percent_of_normal_bills": 0.6,
+       "precision_percent": null,
+       "tp": 0,
+       "fn": 0,
+       "fp": 74,
+       "tn": 11926
+      },
+      "20": {
+       "recall_percent": 14.1,
+       "false_alarm_percent_of_normal_bills": 0.4,
+       "precision_percent": 76.6,
+       "tp": 141,
+       "fn": 859,
+       "fp": 43,
+       "tn": 10957
+      },
+      "40": {
+       "recall_percent": 39.9,
+       "false_alarm_percent_of_normal_bills": 0.2,
+       "precision_percent": 95.2,
+       "tp": 399,
+       "fn": 601,
+       "fp": 20,
+       "tn": 10980
+      },
+      "60": {
+       "recall_percent": 61.2,
+       "false_alarm_percent_of_normal_bills": 0.1,
+       "precision_percent": 97.8,
+       "tp": 612,
+       "fn": 388,
+       "fp": 14,
+       "tn": 10986
+      }
+     },
+     "overall": {
+      "recall_percent": 38.4,
+      "precision_percent": 93.7,
+      "f1_percent": 54.5
+     }
+    },
+    {
+     "detector": "C. Weather-adjusted model",
+     "by_magnitude": {
+      "0": {
+       "recall_percent": null,
+       "false_alarm_percent_of_normal_bills": 3.6,
+       "precision_percent": null,
+       "tp": 0,
+       "fn": 0,
+       "fp": 433,
+       "tn": 11567
+      },
+      "20": {
+       "recall_percent": 33.5,
+       "false_alarm_percent_of_normal_bills": 2.1,
+       "precision_percent": 59.1,
+       "tp": 335,
+       "fn": 665,
+       "fp": 232,
+       "tn": 10768
+      },
+      "40": {
+       "recall_percent": 76,
+       "false_alarm_percent_of_normal_bills": 1.2,
+       "precision_percent": 84.9,
+       "tp": 760,
+       "fn": 240,
+       "fp": 135,
+       "tn": 10865
+      },
+      "60": {
+       "recall_percent": 91.4,
+       "false_alarm_percent_of_normal_bills": 0.9,
+       "precision_percent": 89.8,
+       "tp": 914,
+       "fn": 86,
+       "fp": 104,
+       "tn": 10896
+      }
+     },
+     "overall": {
+      "recall_percent": 67,
+      "precision_percent": 81,
+      "f1_percent": 73.3
+     }
+    }
+   ]
+  }
+ ],
+ "runtime_seconds": 2.4
+}

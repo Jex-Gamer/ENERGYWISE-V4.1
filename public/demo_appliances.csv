@@ -1,0 +1,7 @@
+Appliance,Quantity,kwh_per_year
+Refrigerator,1,420kWh
+Clothes Washer,1,110kWh
+Clothes Dryer,1,640kWh
+Dishwasher,1,270kWh
+Television,2,150kWh
+Microwave,1,90kWh

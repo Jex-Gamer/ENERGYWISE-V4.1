@@ -1,0 +1,17 @@
+{
+  "name": "energywise",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Public team demo for household electricity statistics and explainable hidden-waste analysis, appliance results and Gemini AI feedback",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

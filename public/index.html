@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENERGYWISE v3 | Household Energy Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="appliances.js"></script>
+  <script defer src="ai.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><h1>ENERGYWISE <span class="ver">v3</span></h1><p>See what your electricity costs, which bills are unusual, and why</p></div>
+    <span id="connection" class="status">Checking server…</span>
+  </header>
+  <main class="container">
+    <section class="panel import-panel">
+      <div><h2>Household billing dataset</h2><p>Try the clearly labeled demo, or import your own bills. Each browser has its own private workspace.</p></div>
+      <div class="import-controls">
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+        <button id="importButton">Import CSV</button>
+        <button id="sampleButton">Load my project data</button>
+        <button id="demoButton" class="secondary">Load demo data</button>
+        <button id="refreshButton" class="secondary">Reanalyze data</button>
+        <button id="clearButton" class="danger">Clear stored data</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+      <p class="hint">Public team demo: share the website link, then each teammate can load demo data or import their own CSV. Do not upload account numbers, names, or addresses.</p>
+      <p class="hint">Your CSV is saved in this browser only; it is not shared with teammates. <span id="recordCount">No dataset loaded yet.</span></p>
+    </section>
+
+    <nav class="tabs" aria-label="ENERGYWISE sections">
+      <button class="tab-button active" data-tab="statisticsTab">1. Overview</button>
+      <button class="tab-button" data-tab="insightsTab">2. Hidden Waste (AI)</button>
+      <button class="tab-button" data-tab="appliancesTab">3. Appliances</button>
+    </nav>
+
+    <section id="statisticsTab" class="tab-panel active">
+      <section class="metrics cost" id="metrics">
+        <article class="metric big"><span>Total cost</span><strong>—</strong><small></small></article>
+        <article class="metric big"><span>Average bill</span><strong>—</strong><small></small></article>
+        <article class="metric big"><span>Next bill estimate</span><strong>—</strong><small></small></article>
+        <article class="metric big"><span>Vs. a year ago</span><strong>—</strong><small></small></article>
+      </section>
+
+      <section class="panel hero-panel">
+        <div class="hero-head"><div><h2>Cost per billing period</h2><p id="costSummary" class="subtext">Import your bills to see what each period cost.</p></div>
+          <div class="legend-chips"><span class="lg ok">Normal</span><span class="lg bad">Unusual use</span><span class="lg warn">Odd price</span><span class="lg line">Typical cost</span></div></div>
+        <div class="chart-wrap hero"><canvas id="costPeriodChart"></canvas></div>
+      </section>
+
+      <section class="panel unusual-panel" id="unusualPanel">
+        <div class="hero-head"><div><h2>Is any billing period unusual?</h2><p id="unusualVerdict" class="verdict-line">Import your bills to check.</p></div></div>
+        <div class="weather-row">
+          <label for="locationInput"><strong>Where do you live?</strong> <span class="subtext">A city or ZIP lets ENERGYWISE compare each bill with the weather that period, so hot summers and cold winters are not blamed on you.</span></label>
+          <div class="import-controls">
+            <input id="locationInput" type="text" maxlength="60" placeholder="City, ST or ZIP (for example Garner, NC)" autocomplete="off">
+            <button id="locationButton">Match weather</button>
+            <button id="locationClear" class="secondary">Remove</button>
+          </div>
+          <p id="weatherMessage" class="message" role="status"></p>
+        </div>
+        <div class="charts-grid two">
+          <article class="chart-panel"><h3>What a typical period should look like</h3><p id="expectedSubtext" class="subtext">The shaded band is the normal range for each period. Red dots fall above it.</p><div class="chart-wrap"><canvas id="expectedChart"></canvas></div></article>
+          <article class="chart-panel"><h3>Within the screen, or unusual?</h3><p class="subtext">How far each bill is above or below its typical use. Red = unusual.</p><div class="chart-wrap"><canvas id="deviationChart"></canvas></div></article>
+        </div>
+        <p class="hint">Only the place name or ZIP goes to the free Open-Meteo service (and a ZIP lookup service); no bill data does.</p>
+      </section>
+
+      <section class="charts-grid two small-charts">
+        <article class="panel chart-panel"><h3>Electricity use (kWh)</h3><div class="chart-wrap small"><canvas id="usageChart"></canvas></div></article>
+        <article class="panel chart-panel"><h3>Linear trend</h3><p id="trendSummary" class="trend-summary">Import a dataset to see your trend.</p><div class="chart-wrap small"><canvas id="trendChart"></canvas></div></article>
+      </section>
+
+      
+    </section>
+
+    <section id="insightsTab" class="tab-panel">
+      <div id="wasteBanner" class="waste-banner"><p class="verdict-line">Import your bills to run the waste scan.</p></div>
+      <div id="weatherTip" class="tip" hidden>Tip: add your city or ZIP on the <a href="#" data-gotab="statisticsTab">Overview tab</a> so hot or cold weather is not mistaken for waste.</div>
+      <details class="panel profile-panel" id="profilePanel" open>
+        <summary><strong>About your home</strong> <span>Optional. Answer a few questions and the cards below tailor their advice to you.</span></summary>
+        <div class="profile-grid">
+          <label>Cooling<select data-profile="cooling"><option value="">Not sure</option><option value="central">Central AC</option><option value="heatpump">Heat pump</option><option value="window">Window units</option><option value="none">No cooling</option></select></label>
+          <label>Heating<select data-profile="heating"><option value="">Not sure</option><option value="electric">Electric (baseboard, furnace)</option><option value="heatpump">Heat pump</option><option value="gas">Gas / oil / other</option><option value="none">No heating</option></select></label>
+          <label>Someone home on weekdays?<select data-profile="home_day"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No, away most of the day</option></select></label>
+          <label>Electric vehicle?<select data-profile="ev"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+          <label>People in the home<select data-profile="people"><option value="">Not sure</option><option value="1">1</option><option value="2">2</option><option value="3-4">3–4</option><option value="5+">5 or more</option></select></label>
+        </div>
+        <p class="hint">Stays in this browser. Only these answers, not your name or address, are used to tailor the advice.</p>
+      </details>
+      <div id="aiPanelWaste" class="ai-mount" data-scope="waste"></div>
+      <h3 class="list-title">Hidden waste in your home</h3>
+      <div id="wasteCards" class="card-grid"><p class="subtext">Waiting for billing data.</p></div>
+      <details class="panel tech-details" id="validationBox">
+        <summary><strong>How accurate is this detector?</strong> <span id="accuracySummary">Loading…</span></summary>
+        <div id="validationBody"><p>Loading test results…</p></div>
+      </details>
+    </section>
+
+    <section id="appliancesTab" class="tab-panel">
+      <div class="section-heading"><div><h2>Appliances</h2><p>Checks your appliance list against your bills and flags figures that look high for that type of appliance.</p></div></div>
+      <section class="panel import-panel">
+        <div><h2>Appliance dataset</h2><p>CSV columns: <code>Appliance, Quantity, kwh_per_year</code> (for example <code>Television,1,395kWh</code>). A weekly-usage column is ignored. An optional <code>Data Type</code> column (Estimated or Manufacturer) lowers confidence for estimates.</p></div>
+        <div class="import-controls">
+          <input id="applianceFile" type="file" accept=".csv,text/csv">
+          <button id="applianceImportButton">Import appliance CSV</button>
+        </div>
+        <p id="applianceMessage" class="message" role="status"></p>
+      </section>
+      <div id="aiPanelAppliances" class="ai-mount" data-scope="appliances"></div>
+      <div id="applianceEmpty" class="panel empty-state"><strong>No appliance data yet.</strong><p>Import an appliance CSV above, or use “Load my project data” / “Load demo data” at the top of the page.</p></div>
+      <div id="applianceResults" hidden>
+        <p id="applianceAssumption" class="engine-note small"></p>
+        <h3 class="list-title">Where your appliances waste energy</h3>
+        <div id="applianceCards" class="card-grid"></div>
+        <details class="panel tech-details"><summary><strong>All appliances</strong> <span>Full list with typical ranges</span></summary>
+          <div id="applianceTable" class="table-wrap"></div>
+        </details>
+      </div>
+    </section>
+    <footer>ENERGYWISE research prototype · Evidence-led estimates only · No guaranteed savings claims</footer>
+  </main>
+</body>
+</html>

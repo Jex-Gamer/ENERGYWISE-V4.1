@@ -1,0 +1,3 @@
+due_date,period_start,period_end,billing_days,current_charges,electricity_kwh,gas_usage_ccf
+2026-12-01,2026-10-14,2026-11-11,29,93.68,492,0
+2026-11-01,2026-09-15,2026-10-13,29,127.99,691,0
